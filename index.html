@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaja Kati? — आज कति? | Daily Nepal: rates, results, forms, tools</title>
+<meta name="description" content="Aaja Kati? — one page for daily Nepal: USD/NPR, gold & silver, fuel, NEPSE, exam results, BS↔AD converter, Kalimati, health checkers, degree costs, Nepali tools, holidays and plain-language law. Nepali + English.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Aaja Kati? <span>आज कति?</span></h1>
+    <p class="tag">One page for daily Nepal — rates, results, forms, tools. नेपाली + English.</p>
+    <p><span class="asof" id="asof">Data as of 9 Dec 2026 (२३ मङ्सिर २०८३) · Live rates change daily — the hosted version refreshes every morning at 06:30 NPT.</span></p>
+  </div>
+</header>
+
+<nav class="sticky" aria-label="Sections">
+  <div class="wrap">
+    <a href="#board">1 · Aaja Kati?</a><a href="#result">2 · Mero Result</a><a href="#kati">3 · Kati Parcha?</a><a href="#kundin">4 · Kun Din?</a><a href="#bijuli">5 · Bijuli Kati?</a><a href="#form">6 · Sajilo Form</a><a href="#kheti">7 · Kheti Kati?</a><a href="#swasthya">8 · Mero Swasthya</a><a href="#padhai">9 · Padhai Kati?</a><a href="#tools">10 · Nepali Tools</a><a href="#chhutti">11 · Chhutti Kati?</a><a href="#kanun">12 · Sajilo Kanun</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="board">
+  <h2>1 · Aaja Kati? <span class="ne">आज कति?</span></h2>
+  <p class="sub">Today's board — date, money, gold, fuel and the market.</p>
+  <div class="card">
+    <p><strong>Today:</strong> <span id="today-bs">—</span> BS · <span id="today-ad">—</span> AD</p>
+    <p class="small">BS date is calculated on this page from the standard BS month-length table (BS 2000–2090). Tithi follows the lunar calendar — check today's patro; no tithi is claimed in this snapshot.</p>
+  </div>
+  <div class="grid" id="board-tiles"><!-- filled by app.js from data/rates.json values --></div>
+  <p class="small">Sources: USD — Nepal Rastra Bank (<a href="https://www.nrb.org.np">nrb.org.np</a>); gold &amp; silver — FENEGOSIDA (<a href="https://www.fenegosida.org/">fenegosida.org</a>); petrol / diesel / LPG — Nepal Oil Corporation (<a href="https://www.noc.org.np/">noc.org.np</a>), in effect since 3 Aug 2026; NEPSE — Nepal Stock Exchange (<a href="https://www.nepalstock.com.np/">nepalstock.com.np</a>). All figures as of <strong>9 Dec 2026</strong>. Yesterday: gold NPR 254,600/tola, silver NPR 3,335/tola.</p>
+</section>
+
+<!-- 2 -->
+<section id="result">
+  <h2>2 · Mero Result <span class="ne">मेरो रिजल्ट</span></h2>
+  <p class="sub">Official result links only. No result is claimed to be out unless the board itself says so — always check the official site.</p>
+  <div class="tablewrap card">
+  <table>
+    <thead><tr><th>Exam / परीक्षा</th><th>Official site</th><th>Status in this snapshot</th><th>SMS / note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SEE</strong></td><td><a href="https://see.gov.np/">see.gov.np</a></td><td>Check official site</td><td>SMS keyword published by the board: <span class="kbd">SEE &lt;symbol no.&gt;</span> to 35001</td></tr>
+      <tr><td><strong>NEB +2</strong></td><td><a href="https://neb.gov.np/">neb.gov.np</a></td><td>Check official site</td><td>—</td></tr>
+      <tr><td><strong>TU (Tribhuvan University)</strong></td><td><a href="https://tu.edu.np/">tu.edu.np</a></td><td>Check official site</td><td>—</td></tr>
+      <tr><td><strong>CTEVT</strong></td><td><a href="https://ctevt.org.np/">ctevt.org.np</a></td><td>Check official site</td><td>—</td></tr>
+      <tr><td><strong>Lok Sewa (PSC)</strong></td><td><a href="https://psc.gov.np/">psc.gov.np</a></td><td>Check official site</td><td>Vacancies &amp; results: <a href="https://psconline.psc.gov.np/">psconline.psc.gov.np</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="warn">⚠️ Beware of fake result sites and Facebook pages asking for money or your symbol number. Results are free on the official board sites above.</p>
+</section>
+
+<!-- 3 -->
+<section id="kati">
+  <h2>3 · Kati Parcha? <span class="ne">कति पर्छ?</span></h2>
+  <p class="sub">Price calculators using the verified 9 Dec 2026 rates. Your numbers, your math — nothing is bought or sold here.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Gold calculator · सुन</h3>
+      <p class="small">Hallmark gold NPR 255,300/tola (9 Dec 2026). 1 tola = 11.66 g.</p>
+      <label for="gold-weight">Weight</label>
+      <input id="gold-weight" type="number" min="0" step="any" value="1" inputmode="decimal">
+      <label for="gold-unit">Unit</label>
+      <select id="gold-unit"><option value="tola">Tola (तोला)</option><option value="gram">Gram</option></select>
+      <button type="button" id="gold-go">Calculate · हिसाब गर्नुहोस्</button>
+      <div class="result" id="gold-result" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <h3>Currency calculator · मुद्रा</h3>
+      <p class="small">USD selling rate NPR 148.36 (NRB, 9 Dec 2026). Other currencies: see <a href="https://www.nrb.org.np">NRB forex rates</a>.</p>
+      <label for="fx-amount">Amount</label>
+      <input id="fx-amount" type="number" min="0" step="any" value="100" inputmode="decimal">
+      <label for="fx-dir">Direction</label>
+      <select id="fx-dir"><option value="usd-npr">USD → NPR</option><option value="npr-usd">NPR → USD</option></select>
+      <button type="button" id="fx-go">Calculate · हिसाब गर्नुहोस्</button>
+      <div class="result" id="fx-result" aria-live="polite">—</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Groceries total · तरकारी / किराना</h3>
+    <p class="small">Add items at the price <em>you</em> were quoted — no prices are pre-filled, because market prices change daily. Totals stay on this device only.</p>
+    <div class="row three">
+      <div><label for="g-name">Item</label><input id="g-name" type="text" placeholder="e.g. Tomato"></div>
+      <div><label for="g-price">Price per kg (NPR)</label><input id="g-price" type="number" min="0" step="any" placeholder="e.g. 80"></div>
+      <div><label for="g-kg">Kg</label><input id="g-kg" type="number" min="0" step="any" placeholder="e.g. 2"></div>
+    </div>
+    <button type="button" id="g-add">Add item</button>
+    <button type="button" class="ghost" id="g-clear">Clear list</button>
+    <div class="tablewrap"><table id="g-table"><thead><tr><th>Item</th><th>Price/kg</th><th>Kg</th><th>Total</th></tr></thead><tbody><tr><td colspan="4" class="small">No items yet.</td></tr></tbody></table></div>
+    <div class="result" id="g-total" aria-live="polite">Total: NPR 0</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="kundin">
+  <h2>4 · Kun Din? <span class="ne">कुन दिन?</span></h2>
+  <p class="sub">Sait / event checklists and a working BS ⇄ AD date converter (standard BS month-length table, BS 2000–2090).</p>
+  <div class="card">
+    <h3>BS ⇄ AD converter</h3>
+    <div class="row two">
+      <div>
+        <label for="bs-in">BS date (YYYY-MM-DD)</label>
+        <input id="bs-in" type="text" value="2083-08-24" inputmode="numeric">
+        <button type="button" id="bs-go">BS → AD</button>
+        <div class="result" id="bs-out" aria-live="polite">2083-08-24 BS = 10 Dec 2026 AD</div>
+      </div>
+      <div>
+        <label for="ad-in">AD date (YYYY-MM-DD)</label>
+        <input id="ad-in" type="date" value="2026-12-10">
+        <button type="button" id="ad-go">AD → BS</button>
+        <div class="result" id="ad-out" aria-live="polite">2026-12-10 AD = 2083-08-24 BS</div>
+      </div>
+    </div>
+    <p class="small">Verified: BS 2083-08-24 = 10 Dec 2026 AD, and BS 2080-01-01 = 14 Apr 2023 AD. Range: BS 2000–2090 (AD 1943–2034 approx.). Sait (auspicious) dates come from the patro's published muhurta list — no sait dates are listed here because none were verified for this snapshot.</p>
+  </div>
+  <div class="card">
+    <h3>Event checklists · कार्यक्रम तयारी</h3>
+    <p class="small">Tick items off — they are saved only while this page is open.</p>
+    <details open><summary>Wedding (Bibaha) · विवाह</summary><div class="body"><ul class="checklist">
+      <li data-t>90+ days before — Fix the sait and book the party palace / venue the same week.</li>
+      <li data-t>60 days before — Book photographer, makeup artist and priest (पण्डित); order invitation cards.</li>
+      <li data-t>45 days before — Buy gold and clothes while you can compare prices — check today's gold rate above.</li>
+      <li data-t>30 days before — Send invitations; confirm catering headcount and menu; arrange vehicles.</li>
+      <li data-t>15 days before — Marriage registration plan: keep both citizenship copies and photos ready for ward registration after the ceremony.</li>
+      <li data-t>7 days before — Final guest count to caterer; confirm priest's samagri list and who brings what.</li>
+      <li data-t>1 day before — Cash and envelopes ready; one person in charge of gifts / record book (बही).</li>
+    </ul></div></details>
+    <details><summary>Bratabandha · व्रतबन्ध</summary><div class="body"><ul class="checklist">
+      <li data-t>60 days before — Fix the sait with your family priest; confirm the mama's availability.</li>
+      <li data-t>30 days before — Book venue/hall and catering; order janai, dhaka topi and ritual clothes.</li>
+      <li data-t>15 days before — Invite relatives; arrange the barber (mundan) and photographer.</li>
+      <li data-t>7 days before — Buy samagri per the priest's list; confirm dakshina and gifts.</li>
+      <li data-t>1 day before — Prepare haldi/mehendi items if observed; rest early — the ceremony starts at dawn.</li>
+    </ul></div></details>
+    <details><summary>House-warming (Griha Prabesh) · गृह प्रवेश</summary><div class="body"><ul class="checklist">
+      <li data-t>45 days before — Fix the sait; book the priest for griha prabesh and vastu puja.</li>
+      <li data-t>30 days before — Finish painting, plumbing and electrical checks; deep-clean the house.</li>
+      <li data-t>15 days before — Transfer electricity/water names at NEA and the water office if newly bought; keep ownership papers (लालपुर्जा) copies ready.</li>
+      <li data-t>7 days before — Buy puja samagri, new broom, milk pot and traditional first-entry items.</li>
+      <li data-t>1 day before — Move essentials only; the first night after puja is usually spent in the new house.</li>
+    </ul></div></details>
+    <details><summary>Pasni (First Rice Feeding) · पास्नी</summary><div class="body"><ul class="checklist">
+      <li data-t>30 days before — Confirm the date with the priest; book a small hall or prepare at home.</li>
+      <li data-t>15 days before — Order the baby's pasni dress set and silver bowl/spoon (चाँदीको कचौरा) if used.</li>
+      <li data-t>7 days before — Invite close family; plan the menu — first rice is usually jaulo/kheer at home.</li>
+      <li data-t>1 day before — Prepare tika items, curd, and the tray of symbolic items (books, pen, money) for the baby.</li>
+    </ul></div></details>
+    <details><summary>Exam (SEE / +2 / TU / Lok Sewa) · परीक्षा</summary><div class="body"><ul class="checklist">
+      <li data-t>60 days before — Confirm registration and exam form are submitted; check the routine on the board's official site (see Mero Result above).</li>
+      <li data-t>30 days before — Collect past questions and model sets; fix a daily revision timetable.</li>
+      <li data-t>10 days before — Download/collect your admit card (प्रवेशपत्र) as soon as published; check your exam centre once in person.</li>
+      <li data-t>1 day before — Pack admit card, citizenship/ID copy, pens and watch; sleep early — no new topics.</li>
+    </ul></div></details>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="bijuli">
+  <h2>5 · Bijuli Kati? <span class="ne">बिजुली कति?</span></h2>
+  <p class="sub">Power and internet — official links only. No feeder schedule is shown here, because NEA publishes no standing group load-shedding schedule.</p>
+  <div class="card">
+    <h3>Electricity · विद्युत्</h3>
+    <ul>
+      <li>Nepal Electricity Authority (NEA) — <a href="https://nea.org.np/">nea.org.np</a> — bills, new connections, outage notices.</li>
+      <li>Load-shedding: NEA currently publishes no standing feeder-wise schedule. If power is out, check NEA's notices or your local NEA office — do not trust forwarded “schedule” images on social media.</li>
+      <li>Save power: LED bulbs, switch off standby devices, and use a meter reading photo when you pay, so billing disputes are easy to prove.</li>
+    </ul>
+    <h3>Internet &amp; mobile · इन्टरनेट</h3>
+    <ul>
+      <li>Nepal Telecom — <a href="https://www.ntc.net.np/">ntc.net.np</a>; Ncell — <a href="https://www.ncell.com.np/">ncell.com.np</a>. Data packs and prices change often — check the operator's own site or app before buying, and compare per-GB cost, not just the headline price.</li>
+      <li>For home fibre, compare your ISP's published plan (speed, FUP limit, installation charge) and ask neighbours about real evening speeds before signing up.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="form">
+  <h2>6 · Sajilo Form <span class="ne">सजिलो फारम</span></h2>
+  <p class="sub">Plain Nepali + English guides for the forms everyone needs. Fees and rules change — <strong>verify at the office / official site</strong> before you go.</p>
+
+  <details open><summary>Citizenship Certificate · नागरिकता प्रमाणपत्र</summary><div class="body">
+    <p><strong>Office:</strong> District Administration Office (CDO office) of your permanent-address district. <strong>Fee:</strong> No fee for a first citizenship certificate. <strong>Time:</strong> Usually the same day once documents are verified.</p>
+    <p><strong>Documents:</strong> birth registration certificate; father's and mother's citizenship certificates (copies); migration certificate if the family moved districts (बसाइँसराइ); recommendation from your ward office; two passport-size photos; academic certificate if you have one.</p>
+    <ol><li>Get the ward recommendation (सिफारिस) first.</li><li>Fill the application form — the CDO office and many ward offices provide it free.</li><li>Submit with both parents' citizenship copies; a family member may need to be present for verification (सनाखत).</li><li>Check the spelling of your name and date of birth before you leave.</li></ol>
+    <p>Official: <a href="https://moha.gov.np/">Ministry of Home Affairs — moha.gov.np</a></p>
+  </div></details>
+
+  <details><summary>Passport (e-Passport) · राहदानी</summary><div class="body">
+    <p><strong>Office:</strong> Department of Passports (Kathmandu) or your District Administration Office. <strong>Fee:</strong> Ordinary e-passport (34 pages): NPR 5,000 at a district office; higher for faster service in Kathmandu — confirm the current fee on the official site before paying. <strong>Time:</strong> About 2–4 weeks from a district office.</p>
+    <p><strong>Documents:</strong> citizenship certificate (original + copy); old passport if renewing; National ID number if enrolled; name-change court documents if applicable.</p>
+    <ol><li>Fill the online pre-enrolment form and book an appointment date.</li><li>Visit on the appointment day with your citizenship — photo, fingerprints and signature are taken there, so no photos needed.</li><li>Pay the revenue (राजस्व) as instructed and keep the receipt safe.</li><li>Collect on the date given, or track status online with your reference number. Check every letter of your name against your citizenship.</li></ol>
+    <p>Official: <a href="https://nepalpassport.gov.np/">Department of Passports — nepalpassport.gov.np</a></p>
+  </div></details>
+
+  <details><summary>PAN Card · स्थायी लेखा नम्बर (प्यान)</summary><div class="body">
+    <p><strong>Office:</strong> Inland Revenue Office for your area, or online. <strong>Fee:</strong> Free for an individual PAN. <strong>Time:</strong> Same day in most offices; online applications verified within a few working days.</p>
+    <p><strong>Documents:</strong> citizenship certificate (copy); one passport-size photo; for business PAN: company/firm registration and rental agreement.</p>
+    <ol><li>Apply online through the Inland Revenue Department's taxpayer portal, or walk into the revenue office.</li><li>Fill personal details exactly as on your citizenship.</li><li>Submit and verify — the PAN is issued as a printed card or printable certificate.</li><li>You need a PAN for salary above the tax-free limit, bank loans, business and most formal jobs — one person keeps one PAN for life.</li></ol>
+    <p>Official: <a href="https://ird.gov.np/">Inland Revenue Department — ird.gov.np</a></p>
+  </div></details>
+
+  <details><summary>Driving Licence · सवारी चालक अनुमतिपत्र</summary><div class="body">
+    <p><strong>Office:</strong> Transport Management Office of your province. <strong>Fee:</strong> Application, written and trial fees are a few hundred rupees each; the smart licence fee is around NPR 1,500 for 5 years — confirm current fees at the transport office. <strong>Time:</strong> Written exam first, then trial; the smart card can take weeks to months to print — the receipt works as proof meanwhile.</p>
+    <p><strong>Documents:</strong> citizenship certificate (original + copy); blood group report; medical fitness certificate from a recognised clinic; passport-size photos.</p>
+    <ol><li>Apply online on the Department of Transport Management's licence portal; choose category (A = motorcycle, B = car/jeep) and exam date.</li><li>Visit the transport office for biometrics and the medical/blood-group check.</li><li>Pass the written (लिखित) exam — 20 objective questions on traffic rules and signs.</li><li>Pass the practical trial (ट्रायल). If you fail, you can re-apply after the waiting period.</li><li>Pay the licence fee after passing; collect the smart card when notified by SMS.</li></ol>
+    <p>Official: <a href="https://dotm.gov.np/">Department of Transport Management — dotm.gov.np</a></p>
+  </div></details>
+
+  <details><summary>Lok Sewa (PSC) Application · लोक सेवा आयोगको दरखास्त</summary><div class="body">
+    <p><strong>Office:</strong> Public Service Commission — applications are online only. <strong>Fee:</strong> Depends on the post and level; the vacancy notice (विज्ञापन) states the exact fee. <strong>Time:</strong> Vacancies open for a fixed window (usually 21 days, with a late-fee extension).</p>
+    <p><strong>Documents:</strong> citizenship certificate (scan); academic certificates for the required level (scan); character certificate and transcripts; experience/inclusion certificates if claimed; recent passport-size photo (scan).</p>
+    <ol><li>Create an account on the PSC online application portal.</li><li>Read the vacancy notice carefully — qualification, age limit and exam centres.</li><li>Fill the form, upload clear scans, and pay the fee online before the deadline.</li><li>Download your admit card (प्रवेशपत्र) when PSC publishes it, usually about 10 days before the exam.</li></ol>
+    <p>Official: <a href="https://psc.gov.np/">Public Service Commission — psc.gov.np</a> · Portal: <a href="https://psconline.psc.gov.np/">psconline.psc.gov.np</a></p>
+  </div></details>
+
+  <details><summary>TU Registration (Tribhuvan University) · त्रिविवि दर्ता</summary><div class="body">
+    <p><strong>Office:</strong> Your campus/college administration, submitted to TU Office of the Controller of Examinations. <strong>Fee:</strong> Around NPR 1,000 for Nepal-board students and NPR 1,500 for foreign-board students (TU notice, 2083) — your campus confirms the current amount. <strong>Time:</strong> Done once, in your first semester/year, before your first TU exam form.</p>
+    <p><strong>Documents:</strong> SEE/+2 marksheet and character certificate (copies); migration certificate if from another board/university; citizenship copy; passport-size photos; equivalence certificate (समकक्षता) if under a foreign board.</p>
+    <ol><li>Fill the TU registration form at your campus — most campuses also run an online form; do both if asked.</li><li>Attach documents and pay the fee at the bank/counter your campus names.</li><li>Keep your registration slip safe — your TU registration number stays the same for every exam.</li><li>Without registration you cannot fill the exam form, so finish it before the exam-form deadline of your first assessment.</li></ol>
+    <p>Official: <a href="https://tu.edu.np/">Tribhuvan University — tu.edu.np</a></p>
+  </div></details>
+</section>
+
+<!-- 7 -->
+<section id="kheti">
+  <h2>7 · Kheti Kati? <span class="ne">खेती कति?</span></h2>
+  <p class="sub">Kalimati wholesale prices — Nepal's biggest fruit and vegetable market, in NPR per kg.</p>
+  <div class="card">
+    <p class="warn">No Kalimati prices are listed in this snapshot, because none were verified for 9 Dec 2026. Prices change every morning — inventing yesterday's numbers would mislead farmers and buyers.</p>
+    <p>Check today's official list here: <a href="https://kalimatimarket.gov.np/price">Kalimati Fruits and Vegetable Market Development Board — kalimatimarket.gov.np/price</a></p>
+    <p class="small">How to read it: the board publishes wholesale (थोक) prices per kg — minimum, maximum and average. Retail prices in your local bazaar are normally higher, because they add transport, sorting and the shopkeeper's margin. Compare the same commodity's average over several days before deciding to sell or wait.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="swasthya">
+  <h2>8 · Mero Swasthya <span class="ne">मेरो स्वास्थ्य</span></h2>
+  <p class="sub">Simple health checkers. <strong>Information only — this is not a diagnosis.</strong> If a result worries you, see a doctor or visit your nearest health post / hospital.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>BMI · शरीरको तौल सूचक</h3>
+      <label for="bmi-h">Height (cm)</label><input id="bmi-h" type="number" min="50" max="250" value="170" inputmode="decimal">
+      <label for="bmi-w">Weight (kg)</label><input id="bmi-w" type="number" min="10" max="300" value="65" inputmode="decimal">
+      <button type="button" id="bmi-go">Check BMI</button>
+      <div class="result" id="bmi-result" aria-live="polite">—</div>
+      <p class="small">WHO bands: under 18.5 underweight · 18.5–24.9 healthy · 25–29.9 overweight · 30+ obese. BMI does not suit athletes, pregnant women or children the same way.</p>
+    </div>
+    <div class="card">
+      <h3>Blood pressure · रक्तचाप</h3>
+      <label for="bp-sys">Systolic (upper number)</label><input id="bp-sys" type="number" min="60" max="250" value="120" inputmode="numeric">
+      <label for="bp-dia">Diastolic (lower number)</label><input id="bp-dia" type="number" min="30" max="160" value="80" inputmode="numeric">
+      <button type="button" id="bp-go">Check BP</button>
+      <div class="result" id="bp-result" aria-live="polite">—</div>
+      <p class="small">ACC/AHA bands: under 120/80 normal · 120–129 / under 80 elevated · 130–139 or 80–89 stage 1 · 140+/90+ stage 2 · over 180/120 seek urgent care. One reading is not a diagnosis — measure twice, seated and rested.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Diabetes risk check · मधुमेह जोखिम</h3>
+    <p class="small">A FINDRISC-style points questionnaire. Tick what applies to you:</p>
+    <label><input type="checkbox" class="fr" value="3" style="width:auto"> Age 45 or older (+3)</label>
+    <label><input type="checkbox" class="fr" value="2" style="width:auto"> BMI over 30, or waist over 102 cm (men) / 88 cm (women) (+2)</label>
+    <label><input type="checkbox" class="fr" value="2" style="width:auto"> Little daily physical activity (+2)</label>
+    <label><input type="checkbox" class="fr" value="1" style="width:auto"> Rarely eat vegetables / fruit (+1)</label>
+    <label><input type="checkbox" class="fr" value="2" style="width:auto"> Blood pressure medicine, or ever told BP is high (+2)</label>
+    <label><input type="checkbox" class="fr" value="3" style="width:auto"> Ever told your blood sugar is high (+3)</label>
+    <label><input type="checkbox" class="fr" value="3" style="width:auto"> Parent, brother or sister has diabetes (+3)</label>
+    <button type="button" id="fr-go">Check risk</button>
+    <div class="result" id="fr-result" aria-live="polite">—</div>
+    <p class="small">Score guide: 0–6 low · 7–11 slightly raised · 12–14 moderate · 15+ high — talk to a health worker about a blood-sugar test. This is a screening aid, not a diagnosis.</p>
+  </div>
+  <div class="card">
+    <h3>Swasthya Bima (health insurance) · स्वास्थ्य बिमा</h3>
+    <p class="small">Enrolment steps — confirm the premium and start date at your enrolment point, as rules change.</p>
+    <ol>
+      <li>Check your family is not already enrolled — one enrolment covers the whole family (up to 5 members) for one year.</li>
+      <li>Go to your local health facility (health post / primary hospital) that is a Swasthya Bima service point, or the enrolment assistant (दर्ता सहयोगी) in your ward.</li>
+      <li>Carry citizenship copies of the head of family and family members, and photos if asked.</li>
+      <li>Pay the annual premium — NPR 3,500 per family of up to 5 (additional members NPR 700 each, as published). Keep the payment receipt.</li>
+      <li>You receive a health insurance card/number. Benefits start after the waiting period from enrolment — ask the enrolment point for your exact start date.</li>
+      <li>Renew every year before expiry; a lapsed policy must be re-enrolled and the waiting period applies again.</li>
+    </ol>
+    <p class="small">Health hotline: 1115 · Emergency ambulance: 102</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="padhai">
+  <h2>9 · Padhai Kati? <span class="ne">पढाइ कति?</span></h2>
+  <p class="sub">Degree-cost calculator. <strong>No per-college fees are listed here</strong> — fees differ by college and change yearly. Enter the fees <em>your</em> college quoted and compare honestly.</p>
+  <div class="card">
+    <div class="row two">
+      <div><label for="course">Course (duration facts)</label>
+        <select id="course">
+          <option value="plus2">+2 Science — 2 years</option>
+          <option value="be">BE (Engineering) — 4 years / 8 semesters</option>
+          <option value="bba">BBA — 4 years / 8 semesters</option>
+          <option value="mbbs">MBBS — 5.5 years incl. internship</option>
+          <option value="bds">BDS (Dental) — 5.5 years incl. internship</option>
+        </select>
+      </div>
+      <div><label for="pad-tuition">Tuition per semester (NPR)</label><input id="pad-tuition" type="number" min="0" step="any" value="50000" inputmode="decimal"></div>
+      <div><label for="pad-sem">Semesters (auto-filled from course)</label><input id="pad-sem" type="number" min="1" max="16" value="4" inputmode="numeric"></div>
+      <div><label for="pad-admission">Admission / one-time fees (NPR)</label><input id="pad-admission" type="number" min="0" step="any" value="20000" inputmode="decimal"></div>
+      <div><label for="pad-hostel">Hostel / rent per month (NPR, 0 if living at home)</label><input id="pad-hostel" type="number" min="0" step="any" value="8000" inputmode="decimal"></div>
+      <div><label for="pad-other">Other per month — food, transport, books (NPR)</label><input id="pad-other" type="number" min="0" step="any" value="5000" inputmode="decimal"></div>
+    </div>
+    <button type="button" id="pad-go">Calculate total cost</button>
+    <div class="result" id="pad-result" aria-live="polite">—</div>
+    <p class="small" id="course-note"></p>
+    <p class="small"><strong>Scholarships to ask about before admission:</strong> MBBS/BDS — Medical Education Commission (MEC) common entrance decides merit/scholarship seats; MEC publishes capped fees per college. BE — IOE regular vs full-fee seats (same degree, very different cost) plus inclusive quotas; private colleges give merit scholarships per semester on GPA. BBA/+2 — entrance-rank and semester-GPA scholarships (often 10–100% of tuition); always ask in writing what the scholarship covers and the GPA needed to keep it.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="tools">
+  <h2>10 · Nepali Tools <span class="ne">नेपाली टुल्स</span></h2>
+  <p class="sub">Everyday converters for Nepal — land, loans, tax, VAT and gold weight.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Land · जग्गा</h3>
+      <p class="small">1 ropani = 16 aana = 5,476 sq ft · 1 aana = 342.25 sq ft · 1 paisa = 85.56 sq ft · 1 daam = 21.39 sq ft.</p>
+      <div class="row three">
+        <div><label for="land-r">Ropani</label><input id="land-r" type="number" min="0" step="any" value="1"></div>
+        <div><label for="land-a">Aana</label><input id="land-a" type="number" min="0" step="any" value="0"></div>
+        <div><label for="land-p">Paisa</label><input id="land-p" type="number" min="0" step="any" value="0"></div>
+      </div>
+      <label for="land-d">Daam</label><input id="land-d" type="number" min="0" step="any" value="0">
+      <button type="button" id="land-go">→ Square feet</button>
+      <div class="result" id="land-result" aria-live="polite">—</div>
+      <label for="land-sqft">Or: square feet → Ropani–Aana</label><input id="land-sqft" type="number" min="0" step="any" placeholder="e.g. 5476">
+      <button type="button" id="land-back">→ Ropani–Aana</button>
+      <div class="result" id="land-result2" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <h3>EMI calculator · किस्ता</h3>
+      <label for="emi-p">Loan amount (NPR)</label><input id="emi-p" type="number" min="0" step="any" value="500000">
+      <label for="emi-r">Interest rate (% per year)</label><input id="emi-r" type="number" min="0" step="any" value="12">
+      <label for="emi-y">Years</label><input id="emi-y" type="number" min="0" step="any" value="5">
+      <button type="button" id="emi-go">Calculate EMI</button>
+      <div class="result" id="emi-result" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <h3>VAT (13%) · भ्याट</h3>
+      <label for="vat-amt">Amount (NPR)</label><input id="vat-amt" type="number" min="0" step="any" value="1000">
+      <button type="button" id="vat-add">Add 13% VAT</button>
+      <button type="button" class="ghost" id="vat-remove">Remove 13% VAT</button>
+      <div class="result" id="vat-result" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <h3>Salary tax · तलब कर</h3>
+      <p class="small">Individual income-tax slabs, FY 2082/83 (आ.व. २०८२/८३). First slab is 1% up to NPR 500,000 (single) / 600,000 (couple); then 10%, 20%, 30%, 36%, 39%. Source: Inland Revenue Department rate schedule. This is an estimate, not tax advice.</p>
+      <label for="tax-income">Annual taxable income (NPR)</label><input id="tax-income" type="number" min="0" step="any" value="800000">
+      <label for="tax-status">Filing status</label>
+      <select id="tax-status"><option value="single">Single</option><option value="couple">Couple</option></select>
+      <button type="button" id="tax-go">Calculate tax</button>
+      <div class="result" id="tax-result" aria-live="polite">—</div>
+    </div>
+    <div class="card">
+      <h3>Gold weight · सुनको तौल</h3>
+      <p class="small">1 tola = 11.66 g. Value uses hallmark gold NPR 255,300/tola (9 Dec 2026).</p>
+      <label for="gw-val">Weight</label><input id="gw-val" type="number" min="0" step="any" value="1">
+      <label for="gw-unit">Unit</label><select id="gw-unit"><option value="tola">Tola → gram</option><option value="gram">Gram → tola</option></select>
+      <button type="button" id="gw-go">Convert</button>
+      <div class="result" id="gw-result" aria-live="polite">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="chhutti">
+  <h2>11 · Chhutti Kati? <span class="ne">छुट्टी कति?</span></h2>
+  <p class="sub">Public holidays for 2083/2084. Only holidays fixed to a BS date are listed with dates below — AD dates are computed by this page's BS converter.</p>
+  <div class="card">
+    <div class="tablewrap"><table><thead><tr><th>Holiday</th><th>BS date</th><th>AD date</th></tr></thead><tbody id="holiday-list"></tbody></table></div>
+    <p class="small">Saturday is Nepal's weekly holiday. Festival holidays that follow the lunar calendar — Dashain, Tihar, Holi, Eid (Eid-ul-Fitr / Eid-ul-Adha), Buddha Jayanti, Janai Purnima, Krishna Janmashtami, Gai Jatra, Teej, Chhath, Maghe Sankranti dates vary by year — are <strong>not</strong> dated here: check the Government of Nepal's official 2083/84 holiday list (Ministry of Home Affairs, <a href="https://moha.gov.np/">moha.gov.np</a>) or your patro before planning leave.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="kanun">
+  <h2>12 · Sajilo Kanun <span class="ne">सजिलो कानुन</span></h2>
+  <p class="sub">Plain-language answers to common legal questions. <strong>This is general information, not legal advice.</strong> For a real dispute, talk to a lawyer — Nepal Bar Association legal aid can help if you cannot afford one.</p>
+
+  <details><summary>Can my landlord raise the rent anytime? · घरबेटीले जुनसुकै बेला भाडा बढाउन सक्छ?</summary><div class="body"><p>Rent should follow the written agreement. Nepal's Muluki Civil Code expects a written house-rent agreement for longer stays, and rent revision normally happens at renewal or by mutual agreement — a sudden mid-term hike you never agreed to can be refused.</p><p class="small">Where: ward office (mediation) → District Court if unresolved.</p></div></details>
+  <details><summary>My boss hasn't paid my salary. What can I do? · मालिकले तलब दिएन भने के गर्ने?</summary><div class="body"><p>Under the Labour Act 2074, wages must be paid regularly, at least monthly. Ask in writing first and keep payslips/messages; if unpaid, file a complaint at the Labour Office — unpaid wages can be claimed with compensation.</p><p class="small">Where: Labour Office (श्रम कार्यालय) of your district/province.</p></div></details>
+  <details><summary>How do I report online fraud or a hacked account? · अनलाइन ठगी वा ह्याक भएको कसरी रिपोर्ट गर्ने?</summary><div class="body"><p>Report cybercrime to Nepal Police's Cyber Bureau with screenshots, transaction IDs and the scammer's details. If money moved through a bank or wallet, call the bank/wallet immediately and ask them to hold the transfer, then file the police report.</p><p class="small">Where: Nepal Police Cyber Bureau, Bhotahity, Kathmandu — or the nearest police office; emergency 100.</p></div></details>
+  <details><summary>Can a shop charge more than the printed MRP? · दोकानले MRP भन्दा बढी लिन सक्छ?</summary><div class="body"><p>No. Selling above the Maximum Retail Price printed on packaged goods is punishable under consumer-protection law. Keep the product and bill as proof.</p><p class="small">Where: Department of Commerce, Supplies and Consumer Protection — consumer hotline 1137.</p></div></details>
+  <details><summary>Is a verbal job offer or contract valid? · मौखिक सम्झौता मान्य हुन्छ?</summary><div class="body"><p>Verbal agreements can be legally binding, but they are hard to prove. For jobs, rent, loans and any large amount, always get it in writing with signatures — a written agreement is what offices and courts act on quickly.</p><p class="small">Where: any notary/ward office can witness an agreement; District Court for disputes.</p></div></details>
+  <details><summary>My neighbour's construction is damaging my house. What now? · छिमेकीको निर्माणले मेरो घर बिगार्यो भने?</summary><div class="body"><p>First complain to the ward/municipality — building permits and setback rules are enforced locally. Document the damage with dated photos; compensation for damage caused by another's work can be claimed under the Civil Code.</p><p class="small">Where: ward office / municipality building-permit section → District Court.</p></div></details>
+  <details><summary>Can police check my phone without a reason? · प्रहरीले कारणबिना मेरो फोन हेर्न सक्छ?</summary><div class="body"><p>Your privacy is a constitutional right. Police can seize or search a phone as part of an investigation following legal process (court order for data in most cases). You can politely ask the legal basis and note the officer's details.</p><p class="small">Where: Nepal Police — 100; National Human Rights Commission — 5012700 (Kathmandu).</p></div></details>
+  <details><summary>What if a hospital refuses emergency treatment? · अस्पतालले आकस्मिक उपचार अस्वीकार गरे के गर्ने?</summary><div class="body"><p>Emergency care cannot be refused for inability to pay first — the Public Health Service Act requires immediate emergency treatment. Complain to the hospital administration and the District Health Office if refused.</p><p class="small">Where: hospital administration → District Health Office; health hotline 1115.</p></div></details>
+  <details><summary>I bought a faulty phone and the shop won't replace it. Rights? · बिग्रेको सामान दोकानले फेर्दैन भने?</summary><div class="body"><p>Under the Consumer Protection Act 2075, a seller must repair, replace or refund defective goods within the warranty/declared period. Keep the bill and warranty card; without a bill, claims become difficult.</p><p class="small">Where: Department of Commerce, Supplies and Consumer Protection — 1137.</p></div></details>
+  <details><summary>Can my employer fire me without notice? · नोटिसबिना जागिरबाट निकाल्न मिल्छ?</summary><div class="body"><p>The Labour Act requires due process and notice (or pay in lieu) except for proven serious misconduct after an inquiry. Sudden termination without inquiry can be challenged.</p><p class="small">Where: Labour Office; Labour Court for final disputes.</p></div></details>
+  <details><summary>How do I register a birth, marriage or death? · जन्म, विवाह, मृत्यु दर्ता कसरी गर्ने?</summary><div class="body"><p>All vital events are registered at your ward office — birth within 35 days is free and is needed for citizenship and school admission. Late registration is possible with a fine and supporting documents.</p><p class="small">Where: your ward office (वडा कार्यालय).</p></div></details>
+  <details><summary>Someone is threatening or blackmailing me online. What should I do? · अनलाइनमा धम्की/ब्ल्याकमेल भयो भने?</summary><div class="body"><p>Do not pay and do not delete anything — save screenshots and links. Online threats, blackmail and sharing private images without consent are crimes under the Electronic Transactions Act; report quickly.</p><p class="small">Where: Nepal Police Cyber Bureau; women/children helpline 1145.</p></div></details>
+  <details><summary>Can I record a phone call as evidence? · प्रमाणका लागि कल रेकर्ड गर्न मिल्छ?</summary><div class="body"><p>Recording a call you are part of is commonly used as supporting evidence in Nepal, but secretly recording others' private conversations can violate privacy law. Courts decide how much weight a recording gets — written documents are stronger.</p><p class="small">Where: consult a lawyer via Nepal Bar Association legal aid if it goes to court.</p></div></details>
+  <details><summary>What is the process if a cheque bounces? · चेक बाउन्स भए के हुन्छ?</summary><div class="body"><p>A bounced cheque is both a civil claim and, under the Banking Offence Act, a criminal offence. Send a written demand first; banks keep the return memo (with the reason) which you need for a police complaint.</p><p class="small">Where: your bank (return memo) → District Police / District Court.</p></div></details>
+  <details><summary>Do I have to pay a 'service charge' at restaurants? · रेस्टुरेन्टमा सर्भिस चार्ज तिर्नैपर्छ?</summary><div class="body"><p>A service charge is legal only if it is declared in the menu/price list before you order, and VAT applies as per the bill. You can refuse charges that were never disclosed.</p><p class="small">Where: Department of Commerce — 1137; Inland Revenue Office for bill issues.</p></div></details>
+  <details><summary>Can a school withhold my certificates for unpaid fees? · फिस नतिरेको भनेर विद्यालयले प्रमाणपत्र रोक्न सक्छ?</summary><div class="body"><p>Schools can recover dues through proper process, but blocking a student's transfer/character certificates is widely treated as an unfair practice and education offices intervene. Complain to the local education unit first.</p><p class="small">Where: municipality education section → District Education Development and Coordination Unit.</p></div></details>
+  <details><summary>How much notice must a tenant give before leaving? · डेरा छोड्दा कति अगाडि भन्नुपर्छ?</summary><div class="body"><p>Follow your written agreement; where it is silent, the Civil Code's house-rent provisions use a reasonable notice period (commonly 35 days in practice for residential tenancy disputes). Give notice in writing and settle meter readings on paper.</p><p class="small">Where: ward office mediation if the deposit is withheld unfairly.</p></div></details>
+  <details><summary>Is it legal to work a second job / freelance on the side? · साइड जब / फ्रिल्यान्स गर्न मिल्छ?</summary><div class="body"><p>Generally yes, unless your employment contract has a clear conflict-of-interest or exclusivity clause, or you are a government employee (civil servants face strict outside-work rules). Side income is taxable — declare it with your PAN.</p><p class="small">Where: Inland Revenue Office for tax on extra income.</p></div></details>
+  <details><summary>What should I do after a road accident? · सडक दुर्घटनापछि के गर्ने?</summary><div class="body"><p>Help the injured first — call an ambulance (102) and traffic police (103). Do not leave the scene; exchange details, take photos, and report at the nearest traffic police post. Third-party insurance is mandatory for vehicles and covers victims.</p><p class="small">Where: Traffic Police — 103; Ambulance — 102; Police — 100.</p></div></details>
+  <details><summary>Can a landlord keep my security deposit without reason? · घरबेटीले धरौटी रोक्न सक्छ?</summary><div class="body"><p>Deposits can only be adjusted against genuine dues/damage stated in the agreement. Demand an itemised written account; ward mediation resolves most deposit disputes.</p><p class="small">Where: ward office → District Court (small claims).</p></div></details>
+  <details><summary>I received someone else's money in my wallet/bank by mistake. Can I spend it? · गल्तीले आएको पैसा खर्च गर्न मिल्छ?</summary><div class="body"><p>No — money received by mistake must be returned; spending it can be treated as misappropriation. Inform the bank/wallet provider in writing and let them reverse it.</p><p class="small">Where: your bank / wallet provider's support; police if the sender threatens you.</p></div></details>
+  <details><summary>What are my rights if a flight/bus is cancelled? · फ्लाइट/बस रद्द भए अधिकार के छ?</summary><div class="body"><p>For buses, the transport company's terms and the transport office rules apply — a full refund is the normal remedy for a cancelled trip. For domestic flights, airlines must offer rebooking or refund under CAAN passenger rules.</p><p class="small">Where: company counter first → Department of Transport Management / CAAN complaint.</p></div></details>
+  <details><summary>Can an employer deduct salary for being late or breaking something? · ढिलो आएको वा सामान बिगारेको भनेर तलब काट्न मिल्छ?</summary><div class="body"><p>The Labour Act limits deductions to specific heads (tax, social security, court orders, agreed advances). Arbitrary fines from salary are not allowed; damage claims must follow due process.</p><p class="small">Where: Labour Office.</p></div></details>
+  <details><summary>How do I complain about a government office delaying my work? · सरकारी कार्यालयले काम ढिलो गरे कहाँ उजुरी गर्ने?</summary><div class="body"><p>Every office must display a citizen charter (नागरिक बडापत्र) with time and fee for each service. If work is delayed beyond the charter, complain to the office chief, then the Hello Sarkar portal/hotline.</p><p class="small">Where: Hello Sarkar — 1111; Commission for the Investigation of Abuse of Authority (CIAA) — 107 for corruption.</p></div></details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Aaja Kati? · आज कति?</strong> — built by Bibek Lamichhane (<a href="https://github.com/Code-with-Bibek">github.com/Code-with-Bibek</a>), Nepal. MIT licensed — see <a href="LICENSE">LICENSE</a>.</p>
+    <p>All rates and prices on this page are the verified snapshot of <strong>9 Dec 2026</strong> (see <a href="data/rates.json">data/rates.json</a> for the figures and sources). Live rates change daily; the hosted version refreshes every morning at 06:30 NPT. Where a fact could not be verified, this page says so and links the official source instead of guessing.</p>
+    <p>Health and legal sections are general information only — not medical or legal advice.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
